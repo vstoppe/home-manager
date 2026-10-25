@@ -266,8 +266,8 @@
         },
         -- User defined loops
         additions = {
-          {'Foo', 'Bar'},
-          {'tic', 'tac', 'toe'}
+          {'error', 'warn', 'info', 'debug', 'trace'},
+          {'ERROR', 'WARN', 'INFO', 'DEBUG', 'TRACE'}
         },
         allow_caps_additions = {
           {'enable', 'disable'}
