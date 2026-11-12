@@ -28,24 +28,29 @@
           return schema.result[1].name
         end
 
-        --- functions for getting the yaml_path for lualine
-        -- local ts_utils = require("nvim-treesitter.ts_utils")
-        -- local function yaml_path()
-        --   local node = ts_utils.get_node_at_cursor()
-        --   local path = {}
+        --- Get YAML path at cursor (works with embedded YAML too)
+        local function yaml_path()
+          local node = vim.treesitter.get_node({
+            bufnr = 0,
+            ignore_injections = false,
+          })
 
-        --   while node do
-        --     if node:type() == "block_mapping_pair" then
-        --       local key = node:child(0)
-        --       if key then
-        --         table.insert(path, 1, vim.treesitter.get_node_text(key, 0))
-        --       end
-        --     end
-        --     node = node:parent()
-        --   end
+          local path = {}
 
-        --   return table.concat(path, ".")
-        -- end
+          while node do
+            if node:type() == "block_mapping_pair" then
+              local key = node:child(0)
+
+              if key then
+                table.insert(path, 1, vim.treesitter.get_node_text(key, 0))
+              end
+            end
+
+            node = node:parent()
+          end
+
+          return table.concat(path, ".")
+        end
 
         -- simple keymapping the show the yaml_path interactively
         vim.keymap.set("n", "<leader>yp", function()
@@ -85,7 +90,8 @@
           },
           tabline = {
             lualine_c = {
-              'filename', { require("yaml_nvim").get_yaml_key_and_value } },
+              -- 'filename', { require("yaml_nvim").get_yaml_key } },
+              'filename', yaml_path },
           },
           inactive_sections = {
             lualine_a = {},
