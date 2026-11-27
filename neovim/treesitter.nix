@@ -5,6 +5,7 @@
     plugins = with pkgs.vimPlugins; [
       nvim-treesitter # should not be install parallel to ..withAllGrammers
       nvim-treesitter.withAllGrammars
+      nvim-ts-context-commentstring
       rainbow-delimiters-nvim
     ];
 
@@ -63,6 +64,11 @@
 
           end,
         })
+
+        require('ts_context_commentstring').setup {
+          enable_autocmd = true,
+        }
+
       '';
   };
 }
