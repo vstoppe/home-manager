@@ -27,6 +27,8 @@
       extraConfig = ''
         # set Terminal to 24Bit color if supported:
         set-option -sa terminal-overrides ",xterm*:Tc"
+        set -g pane-border-status top
+        set -g pane-border-format '#{pane_index} "#{pane_title}"'
 
         # Shift Alt vim keys to switch windows
         bind -n M-H previous-window
