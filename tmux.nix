@@ -42,6 +42,8 @@
         bind -n C-M-k select-pane -U
         bind -n C-M-l select-pane -R
 
+        bind -n C-M-z resize-pane -Z
+
         # Open panes in current directory
         bind '"' split-window -v -c "#{pane_current_path}"
         bind  %  split-window -h -c "#{pane_current_path}"
