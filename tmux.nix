@@ -6,11 +6,17 @@
     tmux = {
       enable = true;
       # customPaneNavigationAndResize = true;
+      baseIndex = 1;
+      clock24 = true;
+      disableConfirmationPrompt = false;
+      historyLimit = 10000;
       mouse = true;
       # prefix = "C-Space";
-      # baseIndex = 1;
+      keyMode = "vi";
+      newSession = true; # Automatically spawn a new session if trying to attach and none are running
+      resizeAmount = 10;
       sensibleOnTop = true;
-      # shell = "${pkgs.zsh}/bin/zsh";
+      shell = "${pkgs.zsh}/bin/zsh";
       plugins = with pkgs; [
         # tmuxPlugins.power-theme
         # tmuxPlugins.tmux-colors-solarized
@@ -39,6 +45,8 @@
         # Open panes in current directory
         bind '"' split-window -v -c "#{pane_current_path}"
         bind  %  split-window -h -c "#{pane_current_path}"
+        bind-key -n C-M-o split-window -v -c "#{pane_current_path}"
+        bind-key -n C-M-e split-window -h -c "#{pane_current_path}"
 
         # vim keybindings for copy mode
         bind-key -T copy-mode-vi v   send-keys -X begin-selection
