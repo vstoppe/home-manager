@@ -16,7 +16,7 @@
 
   home = {
     username = builtins.getEnv "USER";  #  <== only works with "--impure" switch
-    homeDirectory = if pkgs.stdenv.isDarwin then "/Users/${config.home.username}" else "/home/${config.home.username}";
+    homeDirectory = if pkgs.stdenv.hostPlatform.isDarwin then "/Users/${config.home.username}" else "/home/${config.home.username}";
     sessionPath = [
       "$HOME/bin:$HOME/.rd/bin"
     ];
@@ -68,7 +68,7 @@
       kustomize
       libdvdcss
       libdvdread
-      minikube
+      # minikube # incompatible with kubectl (2026-11)
       netdiscover
       nmap
       operator-sdk # manage operator lifecycle manager
