@@ -46,6 +46,19 @@
 
         bind -n C-M-z resize-pane -Z
 
+        # bind-key S-C-M-h if-shell "tmux display-message -p '#{pane_at_left}' | grep -q 0" "select-pane -m ; select-pane -L ; swap-pane ; select-pane -M ; select-pane -L"
+        # bind-key S-C-M-l if-shell "tmux display-message -p '#{pane_at_right}' | grep -q 0" "select-pane -m ; select-pane -R ; swap-pane ; select-pane -M ; select-pane -R"
+        # bind-key S-C-M-k if-shell "tmux display-message -p '#{pane_at_top}' | grep -q 0" "select-pane -m ; select-pane -U ; swap-pane ; select-pane -M ; select-pane -U"
+        # bind-key S-C-M-j if-shell "tmux display-message -p '#{pane_at_bottom}' | grep -q 0" "select-pane -m ; select-pane -D ; swap-pane ; select-pane -M ; select-pane -D"
+
+        # Move (swap) the active pane left/right/up/down
+        bind-key -n M-S-Left swap-pane -t '{left-of}'
+        bind-key -n M-S-Right swap-pane -t '{right-of}'
+        bind-key -n M-S-Up swap-pane -t '{up-of}'
+        bind-key -n M-S-Down swap-pane -t '{down-of}'
+
+
+
         # Open panes in current directory
         bind '"' split-window -v -c "#{pane_current_path}"
         bind  %  split-window -h -c "#{pane_current_path}"
