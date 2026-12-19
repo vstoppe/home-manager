@@ -133,7 +133,7 @@
 
       localVariables = {
         PYENV="$HOME/.pyenv";
-        PATH="$HOME/.pyenv/bin:$HOME/.nix-profile/bin:/usr/local/bin:$HOME/.krew/bin:$PATH:$HOME/workspace/homelab/automation:$HOME/.config/home-manager/scripts";
+        PATH="$HOME/.pyenv/bin:$HOME/.nix-profile/bin:/usr/local/bin:$HOME/.krew/bin:$PATH:$HOME/workspace/homelab/automation:$HOME/.config/home-manager/scripts:$HOME/.omlx/bin/";
         PAGER="nvimpager";
       };
 
