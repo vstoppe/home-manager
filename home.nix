@@ -55,7 +55,7 @@
     [
       # Packages I don't need to install in work environment.
       # talosctl
-      aerospace
+      # aerospace
       ansible
       argocd
       cargo
@@ -77,9 +77,9 @@
       rsync
       rust-analyzer # rust-language-server
       rustc
-      sketchybar # customizable MacOS status bar
-      sketchybar-app-font
-      jankyborders # add colored boarders to MacOS windows
+      # sketchybar # customizable MacOS status bar
+      # sketchybar-app-font
+      # jankyborders # add colored boarders to MacOS windows
       smartmontools
       unixtools.watch
       vobcopy
