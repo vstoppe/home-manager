@@ -42,8 +42,6 @@
       nix # nix-build not found without this pakage, but might break installation of home-manager env
       nix-du
       nvimpager
-      opencode
-      opencode-desktop
       p7zip
       pyenv
       toml2json
